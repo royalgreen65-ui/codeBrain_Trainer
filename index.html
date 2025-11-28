@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <svg id="brain-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="50" height="50">
+            <path fill="#4CAF50" d="M100,20 C130,20 160,40 160,70 C160,100 130,120 100,120 C70,120 40,100 40,70 C40,40 70,20 100,20 Z" />
+            <path fill="#66BB6A" d="M100,20 C85,35 80,60 80,80 C80,100 90,115 100,120 L100,20 Z" />
+            <path fill="#66BB6A" d="M100,20 C115,35 120,60 120,80 C120,100 110,115 100,120 L100,20 Z" />
+            <path fill="#4CAF50" d="M100,120 C70,120 40,140 40,170 C40,170 70,190 100,190 C130,190 160,170 160,170 C160,140 130,120 100,120 Z" />
+        </svg>
+        <h1>CodeBrain Trainer</h1>
+        <div id="score-container" class="hide">
+            Score: <span id="right-answers">0</span>
+        </div>
+        <div id="award-display" class="hide"></div>
+        <div id="question-container" class="hide">
+            <div id="question">Question</div>
+            <div id="answer-buttons" class="btn-grid">
+                </div>
+                </div>
+        <div class="controls">
+            <div class="difficulty-selection">
+                <input type="radio" id="easy" name="difficulty" value="easy" checked>
+                <label for="easy">Easy</label>
+                <input type="radio" id="hard" name="difficulty" value="hard">
+                <label for="hard">Hard</label>
+            </div>
+            <button id="start-btn" class="start-btn btn ">Start</button>
+            <button id="next-btn" class="next-btn btn hide">Next</button>
+            <button id="restart-btn" class="btn hide">Restart</button>
+        </div>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

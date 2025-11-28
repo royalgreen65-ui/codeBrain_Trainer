@@ -1,0 +1,123 @@
+:root {
+    --hue-neutral : 200;
+    --hue-wrong: 0;
+    --hue-correct: 145;
+}
+body{
+    --hue: var(--hue-neutral);
+    padding:0 ;
+    margin: 0;
+    display: flex;
+    width: 100vw;
+    height: 100vw;
+    justify-content: center;
+    align-items: center;
+    background-color: hsl(var(--hue),100%, 20%);
+    font-family: 'Roboto', sans-serif; /* Apply Roboto font */
+}
+
+body.correct{
+    --hue :var(--hue-correct)
+}
+body.wrong{
+     --hue :var(--hue-wrong)
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: hsl(var(--hue-neutral), 100%, 30%); /* Darker shade for contrast */
+    margin-bottom: 20px;
+}
+
+#brain-logo {
+    display: block; /* Make it a block element to apply margin: auto */
+    margin: 0 auto 10px auto; /* Center horizontally and add bottom margin */
+}
+
+.container{
+    width: 800px;
+    max-width: 80%;
+    background-color:white ;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 0 10px 2px;
+}
+.btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2,auto);
+    gap:10px;
+    margin: 20px 0;
+}
+.btn{
+    --hue :var(--hue-neutral);
+    border: 1px solid hsl(var(--hue),100%, 30%);
+    background-color: hsl(var(--hue),100%, 50%);
+    border-radius: 5px;
+    padding: 5px 10px;
+    color:white;
+    outline: none;
+    cursor: pointer;
+}
+.btn:hover:not(.correct):not(.wrong){
+    border-color: black;
+}
+
+.btn.correct {
+    --hue: var(--hue-correct);
+    color: black;
+}
+
+.btn.wrong {
+    --hue: var(--hue-wrong);
+}
+.start-btn,
+.next-btn{
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    cursor: pointer;
+
+}
+.controls{
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    justify-content: center;
+    align-items: center;
+}
+
+.difficulty-selection {
+    margin-bottom: 15px; /* Add space below difficulty selection */
+}
+
+#start-btn {
+    margin-top: 15px; /* Add space above start button */
+}
+.hide{
+    display: none;
+}
+
+#score-container,
+#award-display {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.highlight {
+    color: #FF00FF; /* A contrasting color, e.g., bright magenta */
+    font-weight: bold;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.wrong-answer-effect {
+    animation: shake 0.3s ease-in-out;
+}
